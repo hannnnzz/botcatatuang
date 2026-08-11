@@ -70,23 +70,7 @@ telegram-expense-bot/
 1. Chat **@userinfobot** di Telegram, dia bakal balesin user ID kamu
 2. Kalau mau pasangan lo juga bisa pakai, minta dia chat bot itu juga buat dapetin ID-nya
 
-### 6. Setup transkrip voice note - Whisper
-
-Whisper jalan lokal di server (gratis, gak butuh API key), tapi butuh `ffmpeg`:
-
-```bash
-# Ubuntu/Debian
-sudo apt install ffmpeg
-
-# Mac
-brew install ffmpeg
-```
-
-Library-nya (`openai-whisper`) udah ada di `requirements.txt`. Model bakal ke-download otomatis pas pertama kali ada voice note masuk (butuh koneksi internet sekali itu aja). Model default `base` - kalau butuh akurasi lebih buat Bahasa Indonesia, ganti `WHISPER_MODEL` di `.env` jadi `small` atau `medium` (lebih berat & lebih lambat, butuh RAM lebih besar).
-
-> Kalau server-nya spek kecil (misal free tier Railway/Render), pertimbangin tetep pakai `base`.
-
-### 7. Konfigurasi
+### 6. Konfigurasi
 
 ```bash
 cd telegram-expense-bot
@@ -110,7 +94,7 @@ RATE_LIMIT_WINDOW_SECONDS=60
 
 `RATE_LIMIT_MAX_REQUESTS` dan `RATE_LIMIT_WINDOW_SECONDS` membatasi berapa kali per user boleh kirim pesan/foto/voice note (yang manggil Gemini/Whisper) dalam satu jendela waktu — jaga-jaga kalau akun kebajak atau iseng spam, biar biaya API dan CPU Whisper nggak jebol. Command baca-data ringan (`/rekap`, `/budget`, `/export`) nggak kena limit ini.
 
-### 8. Install & jalanin
+### 7. Install & jalanin
 
 ```bash
 pip install -r requirements.txt
